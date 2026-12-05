@@ -1,4 +1,5 @@
-public class Recursion {
+package recursion;
+public class Recursion{
     public static void main(String[] args) {
         // 1. reverse a number
         // 2. check the given number is palindrome or not

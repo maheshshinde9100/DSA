@@ -46,6 +46,7 @@ public class TreePractice {
         return list;
     }
 
+    //BFS traversal
     static List<Integer> getLeftView(TreeNode root, List<Integer> list){
         if(root==null) return list;
         Queue<TreeNode> q = new ArrayDeque<>();
@@ -56,7 +57,7 @@ public class TreePractice {
             TreeNode current = null;
             for(int i=0;i<size;i++){
                  current = q.poll();
-                 if(isFirstLeft){
+                 if(isFirstLeft==true){
                      list.add(current.data);
                  }
                  isFirstLeft= false;
@@ -116,6 +117,6 @@ public class TreePractice {
         for(Integer x: list){
             System.out.println(x);
         }
-
+        
     }
 }

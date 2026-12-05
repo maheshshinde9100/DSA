@@ -2,7 +2,7 @@ package graph;
 import java.util.*;
 
 public class GraphAdjList {
-    class GraphNode{
+     static class GraphNode{
         int data;
         int weight;
         GraphNode next;
@@ -16,7 +16,6 @@ public class GraphAdjList {
     GraphNode graph[];
     int V;
     int[] arr;
-
     GraphAdjList(int V,int[] elements){
         this.V = V;
         arr = new int[V];
@@ -33,12 +32,12 @@ public void addEdge(int src,int dest,int weight){
     int destIndex = getIndex(dest);
 
     if(srcIndex!= -1 && destIndex!= -1){
-        GraphNode newNode = new GraphNode(src,weight);
+        GraphNode newNode = new GraphNode(src, weight);
         newNode.next = graph[destIndex];
         graph[destIndex] = newNode;
 
         // bidirectional graph
-        newNode = new GraphNode(dest,weight);
+        newNode = new GraphNode(dest, weight);
         newNode.next = graph[srcIndex];
         graph[srcIndex] = newNode;
     }

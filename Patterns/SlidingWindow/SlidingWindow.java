@@ -1,6 +1,5 @@
 package Patterns.SlidingWindow;
 
-import java.util.Arrays;
 import java.util.*;
 public class SlidingWindow {
     public static void main(String[] args) {
@@ -10,8 +9,14 @@ public class SlidingWindow {
 
         String txt = "forxxorfxdofr", pat = "for";
 //        System.out.println(search(pat,txt)); // brute force
-        System.out.println(search1(pat,txt)); // Optimized force
+        System.out.println("Pattern : "+pat+", String: "+txt +"(is match)=> " 
+                                                    +search1(pat,txt)); // Optimized force
 
+
+    //simpple using pattern.contains(str); 
+    System.out.println("Pattern : "+pat+", String: "+txt +"(is match)=> " +searchPattern(pat,txt));
+//true -> if string contains given pattern
+//false -> otherwsie
     }
     public static int maximumSubarraySum(int[] arr, int k){
         int i =0;
@@ -103,5 +108,8 @@ public class SlidingWindow {
                 }
 
                 return ans;
+            }
+            static boolean searchPattern(String pattern,String str){
+                return str.contains(pattern)? true : false;
             }
 }

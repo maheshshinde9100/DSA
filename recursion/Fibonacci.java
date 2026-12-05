@@ -2,16 +2,27 @@ package recursion;
 
 public class Fibonacci {
     public static void main(String[] args) {
-        int n = 4;
-        System.out.println(fibb(n));
+        int n = 100;
+        fibb(n);
+        System.out.println("Using recursion :>");
+        System.out.println(fibonacci(n));
     }
-    static int fibb(int n){
+    //using looping statement --printing fibonacci series
+    static void fibb(int n){
+        int a=0,b=1;
+        int c=0;
+        while(c<n){
+            c = a+b;
+            a=b;
+            b=c;
+            System.out.println(c);
+        }
+    }
+    
+    static int fibonacci(int n){
         if(n<2){
             return n;
         }
-        return fibb(n-1) + fibb(n-2);  
-        //for each function call: firstly call fibb(n-1) recursively then followed by fibb(N-2)
+        return fibonacci(n-1)+fibonacci(n-2);
     }
-
-
 }

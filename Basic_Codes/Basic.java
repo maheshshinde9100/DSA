@@ -29,9 +29,30 @@ public class Basic {
             b = c;
         }
     }
+    static int fib(int n){
+        if(n<2) return n;
+        return fib(n-1)+fib(n-2);
+    }
+    static int fibMemo(int n,int[] dp){
+        if(n<2){
+            dp[n] = n;
+            return dp[n];
+        }
+        if(dp[n]!=-1){
+            return dp[n];
+        }
+        dp[n] = fibMemo(n-1, dp) + fibMemo(n-2, dp);
+        return dp[n];
+    }
+    
     public static void main(String[] args) {
         System.out.println(swap(1,2));
         System.out.println(isPrime(11));
         fibonacci(100);
+        System.out.println(fib(5));
+
+        System.out.println(fibMemo(5, new int[5]));
+
+
     }
 }

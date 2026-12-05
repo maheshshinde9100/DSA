@@ -10,7 +10,7 @@ public class PracticeRecursion {
     public static void main(String[] args) {
         int n = 5; // 1 2 3 4 5
                    // 5 4 3 2 1
-        System.out.println(printOneToN(n)); //done
+        // System.out.println(printOneToN(n)); //done
         // System.out.println(printNToOne(n)); //done
         // System.out.println(printBoth(n)); //done
 
@@ -20,6 +20,9 @@ public class PracticeRecursion {
 
     // System.out.println(tribonacci(10));
 
+        // System.out.println(NtoOne(5));
+        System.out.println("Printing Prime Numbers using Recursion :>");
+        printPrimes(0,10);
     }
 
     private static int printOneToN(int n) {
@@ -71,4 +74,81 @@ public class PracticeRecursion {
         memo.put(n,sum);
         return sum;
     }
+    
+    //practice
+    private static int NtoOne(int n){
+        if(n==1){
+            return 1;
+        }
+        System.out.println(n);
+        return NtoOne(n-1);
+    }
+
+    private static boolean isPrime(int n,int i){
+        if(n<2){
+            return false;
+        }
+        if(i*i > n){
+            return true;
+        }
+        if(n%i==0){
+            return false;
+        }
+        return isPrime(n, i+1);
+    }
+
+    static void printPrimes(int current,int n){
+        if(current > n)
+            return;
+
+        if(isPrime(current,2))
+            System.out.println(current+" ");
+        printPrimes(current+1, n);
+    }
+    // GCD using Euclidean Algorithm recursively
+    static int gcd(int a, int b) {
+        if (b == 0) {
+            return a;
+        }
+        return gcd(b, a % b);
+    }
+
+    // Check if array is sorted recursively
+    static boolean isSorted(int[] arr, int index) {
+        if (index >= arr.length - 1) {
+            return true;
+        }
+        return arr[index] <= arr[index + 1] && isSorted(arr, index + 1);
+    }
+
+    // Linear Search recursively
+    static int linearSearch(int[] arr, int target, int index) {
+        if (index == arr.length) {
+            return -1;
+        }
+        if (arr[index] == target) {
+            return index;
+        }
+        return linearSearch(arr, target, index + 1);
+    }
+
+    // Sum of digits recursively
+    static int sumOfDigits(int n) {
+        if (n == 0) {
+            return 0;
+        }
+        return (n % 10) + sumOfDigits(n / 10);
+    }
+
+    // Count zeros recursively
+    static int countZeros(int n, int count) {
+        if (n == 0) {
+            return count;
+        }
+        if (n % 10 == 0) {
+            return countZeros(n / 10, count + 1);
+        }
+        return countZeros(n / 10, count);
+    }
+    
 }

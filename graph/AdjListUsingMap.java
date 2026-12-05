@@ -5,8 +5,8 @@ public class AdjListUsingMap {
     public Map<Integer, List<Integer>> adjList = new HashMap<>();
 
     AdjListUsingMap(List<Integer> list){
-        for(int i=0;i<list.size();i++){
-            adjList.put(list.get(i), new ArrayList<>());
+        for (Integer integer : list) {
+            adjList.put(integer, new ArrayList<>());
         }
     }
 
