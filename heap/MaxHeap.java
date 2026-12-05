@@ -54,7 +54,7 @@ public class MaxHeap{
                     insert(n);
                     break;
                 case 2:
-                    System.out.println("Max root :> "+heap.getFirst());
+                    System.out.println("Max root :> "+heap.get(0));
                     break;
                 case 3:
                     display();
@@ -73,7 +73,7 @@ public class MaxHeap{
     // insert(3);
     // insert(7);
     // insert(2);    
-    System.out.println("MAX root :> "+heap.getFirst());   // Root contains maximum from heap
+    System.out.println("MAX root :> "+heap.get(0));   // Root contains maximum from heap
     System.out.println(heap);
    }
 }
